@@ -1,0 +1,6 @@
+{
+  "name": "Guia GTA VI",
+  "description": "Guia interativo inspirado em Vice City e Leonida com missões, easter eggs, armas raras, cartas colecionáveis, mapa interativo e rastreador de progresso em tempo real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

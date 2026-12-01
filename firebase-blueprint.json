@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated player profile and synced completion summary for Guia GTA VI.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document path userId."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name shown on progress dashboard (1-80 chars)."
+        },
+        "completedCount": {
+          "type": "integer",
+          "description": "Synced count of completed guide items (0-1000)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() upon creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() upon update."
+        }
+      },
+      "required": ["userId", "displayName", "completedCount", "createdAt", "updatedAt"]
+    },
+    "ProgressEntry": {
+      "title": "ProgressEntry",
+      "description": "Real-time completion state and personal note for a specific mission, easter egg, rare weapon, collectible card, or activity.",
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "description": "Catalog identifier matching the document ID (1-64 chars)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["MISSION", "EASTER_EGG", "WEAPON", "CARD", "ACTIVITY"],
+          "description": "Guide item category."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the player has completed or collected this item."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional personal player notes (0-500 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() upon creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() upon update."
+        }
+      },
+      "required": ["itemId", "category", "completed", "createdAt", "updatedAt"]
+    },
+    "CustomPin": {
+      "title": "CustomPin",
+      "description": "Custom waypoint placed by the player on the interactive Leonida map.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Short label for the custom map pin (1-80 chars)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional details or tactical notes for the pin (0-300 chars)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["MISSION", "EASTER_EGG", "WEAPON", "CARD", "CUSTOM"],
+          "description": "Pin category for icon and filter styling."
+        },
+        "mapX": {
+          "type": "number",
+          "description": "Normalized horizontal map coordinate between 0.0 and 1.0."
+        },
+        "mapY": {
+          "type": "number",
+          "description": "Normalized vertical map coordinate between 0.0 and 1.0."
+        },
+        "found": {
+          "type": "boolean",
+          "description": "Whether the player has checked off this custom waypoint."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() upon creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() upon update."
+        }
+      },
+      "required": ["title", "category", "mapX", "mapY", "found", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated player profile and completion summary."
+    },
+    "/users/{userId}/progress/{itemId}": {
+      "schema": { "$ref": "#/entities/ProgressEntry" },
+      "description": "Owner-isolated real-time completion progress per catalog guide item."
+    },
+    "/users/{userId}/custom_pins/{pinId}": {
+      "schema": { "$ref": "#/entities/CustomPin" },
+      "description": "Owner-isolated custom waypoints placed on the interactive map."
+    }
+  }
+}
